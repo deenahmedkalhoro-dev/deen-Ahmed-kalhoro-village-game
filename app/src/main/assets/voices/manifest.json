@@ -1,0 +1,16 @@
+{
+  "description": "Drop prerecorded Sindhi (sd) or English (en) character voice files at assets/voices/{lang}/{speakerId}/{clipId}.mp3 to override TTS/fallback audio automatically.",
+  "clips": {
+    "ahmed": ["l1_ahmed_1", "l1_ahmed_ali", "l1_ahmed_call", "l1_ahmed_reassure", "l3_ahmed_1", "l3_ahmed_2", "l4_ahmed_1", "l5_ahmed_1", "l7_ahmed", "l9_ahmed"],
+    "ali": ["l1_ali_reply", "l2_intro", "l7_ali", "l7_win", "l9_ali_win", "greet_ali"],
+    "aamir": ["l1_aamir_1", "l4_aamir_1", "greet_aamir"],
+    "ashan": ["l1_ashan_1", "l5_ashan_1", "l6_ashan", "greet_ashan"],
+    "villager": ["l1_villager_call", "l6_villager", "greet_villager"],
+    "nazeer": ["l2_nazeer", "greet_nazeer"],
+    "azeez": ["l2_azeez", "greet_azeez"],
+    "umar": ["l2_umar", "greet_umar"],
+    "baag": ["l3_baag_1", "greet_baag"],
+    "doctor": ["l8_doc", "l9_doc", "greet_doctor"],
+    "enemy": ["l7_enemy"]
+  }
+}

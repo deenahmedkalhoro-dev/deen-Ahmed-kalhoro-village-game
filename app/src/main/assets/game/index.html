@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>HAJI JAWAN KALHORO — 3D Village Adventure</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1526;
+      touch-action: none;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #game-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-root"></div>
+
+  <!-- Local scripts loaded in order after Three.js or offline 3D fallback resolves -->
+  <script src="fallback_three.js"></script>
+  <script src="audio.js"></script>
+  <script src="textures.js"></script>
+  <script src="missions.js"></script>
+  <script src="world.js"></script>
+  <script>
+    (function bootstrapEngine() {
+      var booted = false;
+      function canUseWebGL() {
+        try {
+          var c = document.createElement('canvas');
+          var gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+          return !!gl;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function launchGame(mode) {
+        if (booted) return;
+        booted = true;
+        window.__RENDERER_MODE__ = mode;
+        var s = document.createElement('script');
+        s.src = 'game.js';
+        s.onerror = function() {
+          if (window.AndroidBridge && window.AndroidBridge.onError) {
+            window.AndroidBridge.onError('Failed to start game script');
+          }
+        };
+        document.body.appendChild(s);
+      }
+
+      if (!canUseWebGL()) {
+        window.THREE = window.FallbackTHREE;
+        launchGame('3D Canvas');
+        return;
+      }
+
+      var timer = setTimeout(function() {
+        if (!window.THREE || window.THREE.__isFallback) {
+          window.THREE = window.FallbackTHREE;
+          launchGame('Offline 3D');
+        }
+      }, 2200);
+
+      var cdn = document.createElement('script');
+      cdn.src = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+      cdn.crossOrigin = 'anonymous';
+      cdn.onload = function() {
+        clearTimeout(timer);
+        if (window.THREE && typeof window.THREE.WebGLRenderer === 'function') {
+          launchGame('Three.js WebGL');
+        } else {
+          window.THREE = window.FallbackTHREE;
+          launchGame('Offline 3D');
+        }
+      };
+      cdn.onerror = function() {
+        clearTimeout(timer);
+        window.THREE = window.FallbackTHREE;
+        launchGame('Offline 3D');
+      };
+      document.head.appendChild(cdn);
+    })();
+  </script>
+</body>
+</html>

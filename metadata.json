@@ -1,0 +1,6 @@
+{
+  "name": "Haji Jawan Kalhoro",
+  "description": "An open-world 3D Sindhi village adventure game set in Haji Jawan Kalhoro with nine story missions, farming, animal care, motorcycle and horse riding, combat, and bilingual Sindhi & English voices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

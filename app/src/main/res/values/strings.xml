@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Haji Jawan Kalhoro</string>
+    <string name="cd_hero_banner">Golden sunset view of Haji Jawan Kalhoro village in Sindh</string>
+    <string name="cd_celebration_banner">Night courtyard celebration in Haji Jawan Kalhoro village</string>
+    <string name="cd_back_button">Go back</string>
+    <string name="cd_pause_button">Pause game</string>
+    <string name="cd_settings_button">Open settings</string>
+    <string name="cd_voice_replay">Replay character voice</string>
+    <string name="cd_camera_mode">Switch camera angle</string>
+    <string name="cd_minimap">Village mini-map</string>
+    <string name="cd_inventory_toggle">Toggle inventory</string>
+    <string name="cd_weather_cycle">Toggle weather</string>
+    <string name="cd_time_cycle">Change time of day</string>
+    <string name="cd_audio_mute">Toggle sound</string>
+</resources>
